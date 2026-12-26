@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}My Equipment | FarmShare{% endblock %}
+{% block content %}<div class="container py-5"><div class="d-flex justify-content-between"><h2 class="section-heading">My Equipment</h2><a class="btn btn-green" href="{% url 'add_equipment' %}">Add Equipment</a></div>
+<div class="row g-4 mt-1">{% include "partials/equipment_cards.html" with equipment=equipment %}</div>{% for item in equipment %}<div class="d-flex gap-2 mt-1"><a href="{% url 'edit_equipment' item.pk %}">Edit</a><a class="text-danger" href="{% url 'delete_equipment' item.pk %}">Delete</a></div>{% endfor %}</div>{% endblock %}

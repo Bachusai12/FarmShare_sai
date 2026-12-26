@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% block title %}{{ mode }} Equipment | FarmShare{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="form-card">
+    <div class="mb-4">
+      <span class="eyebrow">FOR EQUIPMENT OWNERS</span>
+      <h1 class="section-heading mt-2">{{ mode }} your equipment</h1>
+      <p class="text-secondary mb-0">Rent and share farming equipment with nearby farmers at affordable prices</p>
+    </div>
+    <form class="card border-0 shadow-sm p-4 p-md-5" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+
+      <section class="form-section">
+        <h2><span>1</span> About your equipment</h2>
+        <p>Tell renters what the equipment is and add a clear photo.</p>
+        {% include "partials/form_field.html" with field=form.name %}
+        {% include "partials/form_field.html" with field=form.category %}
+        {% include "partials/form_field.html" with field=form.description %}
+        {% include "partials/form_field.html" with field=form.image %}
+      </section>
+
+      <section class="form-section">
+        <h2><span>2</span> Where can renters find it?</h2>
+        <p>Enter the equipment's location.</p>
+        <div class="row">
+          <div class="col-md-4">{% include "partials/form_field.html" with field=form.village %}</div>
+          <div class="col-md-4">{% include "partials/form_field.html" with field=form.district %}</div>
+          <div class="col-md-4">{% include "partials/form_field.html" with field=form.state %}</div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span>3</span> Set your rental prices</h2>
+        <p>Choose an hourly price a daily price or both</p>
+        <div class="row">
+          <div class="col-md-4">{% include "partials/form_field.html" with field=form.hourly_price %}</div>
+          <div class="col-md-4">{% include "partials/form_field.html" with field=form.daily_price %}</div>
+          <div class="col-md-4">{% include "partials/form_field.html" with field=form.availability_status %}</div>
+        </div>
+      </section>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-green">{{ mode }} equipment</button>
+        {% if item %}<a class="btn btn-outline-danger" href="{% url 'delete_equipment' item.pk %}">Delete listing</a>{% endif %}
+        <a class="btn btn-outline-secondary" href="{% url 'my_equipment' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

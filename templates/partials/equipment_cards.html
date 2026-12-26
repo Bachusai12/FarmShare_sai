@@ -1,0 +1,14 @@
+{% load translations %}
+{% for item in equipment %}
+<div class="col-md-6 col-lg-4">
+  <div class="equipment-card">
+    {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.name }}">{% else %}<div class="bg-light d-flex align-items-center justify-content-center" style="height:220px"><i class="fa-solid fa-tractor fs-1 text-success"></i></div>{% endif %}
+    <div class="p-3">
+      <div class="d-flex justify-content-between"><h5 class="fw-bold">{{ item.name }}</h5><span class="badge badge-status">{{ item.get_availability_status_display }}</span></div>
+      <p class="text-secondary small mb-2"><i class="fa-solid fa-location-dot me-1"></i>{{ item.location }}</p>
+      <p class="mb-3"><span class="price">₹{{ item.hourly_price }}</span><small>{% t 'per_hour' %}</small> <span class="text-secondary mx-1">|</span> <span class="fw-bold">₹{{ item.daily_price }}</span><small>{% t 'per_day' %}</small></p>
+      <div class="d-flex gap-2"><a class="btn btn-outline-green flex-grow-1" href="{% url 'equipment_detail' item.pk %}">{% t 'view_details' %}</a>{% if item.availability_status == 'available' %}<a class="btn btn-green flex-grow-1" href="{% if user.is_authenticated %}{% url 'create_booking' item.pk %}{% else %}{% url 'login' %}{% endif %}">{% t 'book_now' %}</a>{% endif %}</div>
+    </div>
+  </div>
+</div>
+{% empty %}<div class="col-12 text-center py-5 text-secondary"><i class="fa-solid fa-tractor fs-1 mb-3"></i><p>No equipment matches this search.</p></div>{% endfor %}

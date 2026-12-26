@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load translations %}
+{% block title %}FarmShare - Share Equipment Save Money Grow Together{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>{% t 'hero_title' %}</h1>
+    <p class="hero-subtitle mt-3">{% t 'hero_subtitle' %}</p>
+    <form class="search-panel row g-0 align-items-center mt-4" method="get" action="{% url 'equipment_list' %}">
+      <div class="col-md-5"><input class="form-control" name="q" placeholder="{% t 'search_placeholder' %}"></div>
+      <div class="col-md-4"><input class="form-control" name="location" placeholder="{% t 'location_placeholder' %}"></div>
+      <div class="col-md-3"><button class="btn btn-green w-100"><i class="fa-solid fa-magnifying-glass me-2"></i>{% t 'search' %}</button></div>
+    </form>
+    <div class="mt-3 d-flex gap-2 flex-wrap">
+      <a class="btn btn-light fw-bold" href="{% url 'equipment_list' %}">{% t 'browse_equipment' %}</a>
+      <a class="btn btn-outline-light fw-bold" href="{% url 'add_equipment' %}">{% t 'list_equipment' %}</a>
+    </div>
+  </div>
+</section>
+<section class="py-5"><div class="container">
+  <div class="text-center mb-4"><h2 class="section-heading">{% t 'categories' %}</h2><p class="text-secondary">{% t 'category_subtitle' %}</p></div>
+  <div class="row g-3">{% for category in categories %}
+    <div class="col-6 col-md-3"><a class="text-decoration-none" href="{% url 'equipment_list' %}?category={{ category.id }}"><div class="category-card">
+      {% if category.image %}
+        <img class="category-image" src="{{ category.image.url }}" alt="{{ category.name }}">
+      {% elif category.slug == 'tractors' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk4JJjEgdFV0fH0ioorQgwhdZMgXGgoZJrE0YfpP62sw&s" alt="Tractor">
+      {% elif category.slug == 'harvesters' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBKnt0RnfR0YE-fJqN3-nduk6VIwest5XmYzW6tPAsdg&s=10" alt="Harvester">
+      {% elif category.slug == 'rotavators' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD3C4HcQt0Jde2VgGd9MLZFIM7-JgezGPezBQZKl-T1CdtItJKNSiN8Bc&s" alt="Rotavator">
+      {% elif category.slug == 'cultivators' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIhfZsfRJktLFazkTzYYcE78SW2C3QSO6B7Kp9T71lsQ&s=10" alt="Cultivator">
+      {% elif category.slug == 'water-pumps' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5RlcQ9TOrXmG9HM6YN_ziMvyOWgiiqgAdKgcGogymSQ&s=10" alt="Water pump">
+      {% elif category.slug == 'sprayers' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7zASVaz2oiZwxtwxIBJgtEspySPnUntL_Xh5kWsnupQ&s=10" alt="Agricultural sprayer">
+      {% elif category.slug == 'seed-drills' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZaYU42ePZ-xmOnp3duUIywAlzze6jp_hfrvj5zSHF3Q&s=10" alt="Seed drill">
+      {% elif category.slug == 'agricultural-tools' %}
+        <img class="category-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREfNqciGhq6nJoZlYdiicgDGt1PgzfLvNMZgOyGp0qPg&s=10" alt="Agricultural tools">
+      {% else %}
+        <div class="category-icon"><i class="fa-solid {{ category.icon }}"></i></div>
+      {% endif %}
+      <h6 class="fw-bold text-dark mt-3 mb-0">{% t category.name %}</h6>
+    </div></a></div>
+  {% empty %}<div class="col-12 text-center text-secondary">Categories will appear when added by an administrator</div>{% endfor %}</div>
+</div></section>
+<section class="py-5 bg-white"><div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4"><div><h2 class="section-heading mb-1">{% t 'featured' %}</h2><p class="text-secondary mb-0">{% t 'available_near' %}</p></div><a class="fw-bold text-decoration-none" href="{% url 'equipment_list' %}">{% t 'view_all' %} <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="row g-4">{% include "partials/equipment_cards.html" with equipment=featured %}</div>
+</div></section>
+<section class="py-5"><div class="container">
+  <h2 class="section-heading mb-4">{% t 'how' %}</h2><div class="row g-4">
+    <div class="col-md-4"><div class="info-card p-4 how-card"><div class="step-number">1</div><h5>{% t 'search_resources' %}</h5><p class="text-secondary">{% t 'category_subtitle' %}</p></div></div>
+    <div class="col-md-4"><div class="info-card p-4 how-card"><div class="step-number">2</div><h5>{% t 'book_confidence' %}</h5><p class="text-secondary">{% t 'hero_subtitle' %}</p></div></div>
+    <div class="col-md-4"><div class="info-card p-4 how-card"><div class="step-number">3</div><h5>{% t 'grow_together' %}</h5><p class="text-secondary">{% t 'join' %}</p></div></div>
+  </div>
+</div></section>
+<section class="py-5 bg-white"><div class="container text-center"><h2 class="section-heading">{% t 'why' %}</h2><div class="row g-4 mt-2">
+  <div class="col-md-4"><i class="fa-solid fa-hand-holding-dollar fs-1 text-success"></i><h5 class="mt-3">{% t 'affordable' %}</h5></div>
+  <div class="col-md-4"><i class="fa-solid fa-location-dot fs-1 text-success"></i><h5 class="mt-3">{% t 'local' %}</h5></div>
+  <div class="col-md-4"><i class="fa-solid fa-shield-halved fs-1 text-success"></i><h5 class="mt-3">{% t 'transparent' %}</h5></div>
+</div></div></section>
+<section class="py-5"><div class="container text-center"><h2 class="section-heading">{% t 'ready' %}</h2><p class="text-secondary">{% t 'join' %}</p><a class="btn btn-green" href="{% url 'register' %}">{% t 'create_account' %}</a></div></section>
+{% endblock %}

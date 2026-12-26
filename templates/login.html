@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Login | FarmShare{% endblock %}
+{% block content %}<div class="container py-5"><div class="card auth-card"><div class="card-body p-4 p-md-5">
+<h2 class="section-heading text-center">Welcome back</h2><p class="text-center text-secondary">Login to manage your rentals</p>
+<form method="post">{% csrf_token %}{% for field in form %}<div class="mb-3"><label class="form-label fw-bold">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small">{{ field.errors|striptags }}</div>{% endif %}</div>{% endfor %}<button class="btn btn-green w-100">Login</button></form>
+<p class="text-center mt-3 mb-0">New to FarmShare? <a href="{% url 'register' %}">Create account</a></p>
+</div></div></div>{% endblock %}

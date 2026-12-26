@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Browse Equipment | FarmShare{% endblock %}
+{% block content %}<div class="container py-5">
+<h1 class="section-heading">Browse Agricultural Equipment</h1>
+<form class="card border-0 shadow-sm p-3 mb-4" method="get"><div class="row g-2">
+<div class="col-md-3"><input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Equipment name"></div>
+<div class="col-md-2"><select class="form-select" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" name="location" value="{{ request.GET.location }}" placeholder="Location"></div>
+<div class="col-md-2"><input class="form-control" name="availability" value="{{ request.GET.availability }}" placeholder="available/rented"></div>
+<div class="col-md-3"><button class="btn btn-green w-100">Apply Filters</button></div>
+</div></form>
+<div class="row g-4">{% include "partials/equipment_cards.html" with equipment=equipment %}</div>
+</div>{% endblock %}
