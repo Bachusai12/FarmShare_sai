@@ -6,3 +6,4 @@ db.sqlite3
 farmshare-preview.db
 .DS_Store
 media/
+staticfiles/
